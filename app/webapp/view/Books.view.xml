@@ -1,0 +1,67 @@
+<mvc:View 
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m" 
+    xmlns:core="sap.ui.core"
+    controllerName="ui5.books-app.controller.Book" 
+>
+    <Page title="{i18n>booksPageTitle}">
+        <content>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>actionAddBookText}"
+                    icon="sap-icon://add"
+                    type="Emphasized"
+                    press=".onOpenAddBookDialog"
+                />
+            </OverflowToolbar>
+            <Table
+                id="booksList"
+                inset="false"
+                items="{
+                    path: 'books>/'
+                }"
+                mode="None"
+                itemPress=".onSelectBook"
+            >
+                <columns>
+                    <Column>
+                        <Text text="{i18n>booksTableTitleText}"/>
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>booksTableAuthorText}"/>
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>booksTableGenreText}"/>
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>booksTableDateText}"/>
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>booksTableRatingText}"/>
+                    </Column>
+                    <Column hAlign="Center">
+                        <Text text="Acciones"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active">
+                        <cells>
+                            <Text text="{books>title}"/>
+                            <Text text="{books>author/name} {books>author/surname}" />
+                            <Text text="{books>genre/genre}" />
+                            <Text text="{books>published_date}" />
+                            <Text text="{books>rating}" />
+                            <Button
+                                icon="sap-icon://delete"
+                                type="Reject"
+                                press=".onDeleteBook"
+                                tooltip="{i18n>actionDeleteBookText}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

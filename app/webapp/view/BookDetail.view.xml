@@ -1,0 +1,58 @@
+<mvc:View 
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m" 
+    xmlns:core="sap.ui.core"
+    controllerName="ui5.books-app.controller.BookDetail"
+>
+    <Page 
+        id="titleDetailBookPage" 
+        title="{
+            path: 'book>/title',
+            formatter: '.formatBookTitle'
+        }" 
+        showNavButton="true" 
+        navButtonPress=".onNavBack"
+    >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox>
+                    <Label text="{i18n>booksTableTitleText}" width="150px" />
+                    <Text text="{book>/title}" />
+                </HBox>
+
+                <HBox>
+                    <Label text="{i18n>booksTableAuthorText}" width="150px" />
+                    <Text text="{book>/author/name} {book>/author/surname}" />
+                </HBox>
+
+                <HBox>
+                    <Label text="{i18n>booksTableGenreText}" width="150px" />
+                    <Text text="{book>/genre/genre}" />
+                </HBox>
+
+                <HBox>
+                    <Label text="{i18n>booksTableDateText}" width="150px" />
+                    <Text text="{book>/published_date}" />
+                </HBox>
+
+                <HBox>
+                    <Label text="{i18n>booksTableRatingText}" width="150px" />
+                    <Text text="{book>/rating}" />
+                </HBox>
+
+                <List
+                    headerText="Editoriales"
+                    items="{
+                        path: 'book>/publishers'
+                    }"
+                >
+                    <StandardListItem
+                        title="{book>name}"
+                        description="ID: {book>id}"
+                        icon="sap-icon://building"
+                    />
+                </List>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

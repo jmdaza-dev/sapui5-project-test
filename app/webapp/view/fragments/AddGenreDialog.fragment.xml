@@ -1,0 +1,29 @@
+<core:FragmentDefinition
+   xmlns="sap.m"
+   xmlns:core="sap.ui.core"
+>
+   <Dialog
+      id="addGenreDialog"
+      title="{i18n>actionAddBookText}"
+   >
+      <content>
+         <VBox class="sapUiSmallMargin">
+            <Label text="Nombre" />
+            <Input id="genreNameInput" placeholder="Ingresa el nombre" />
+         </VBox>
+      </content>
+      <beginButton>
+         <Button
+         text="{i18n>dialogAddBookActionButtonText}"
+         type="Emphasized"
+         press=".onSaveGenre"
+         />
+      </beginButton>
+      <endButton>
+         <Button
+         text="{i18n>dialogCloseButtonText}"
+         press=".onCloseAddGenreDialog"
+         />
+      </endButton>
+   </Dialog>
+</core:FragmentDefinition>

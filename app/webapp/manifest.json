@@ -1,0 +1,107 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "ui5.books-app",
+    "type": "application",
+    "i18n": {
+      "bundleName": "ui5.books-app.i18n.i18n",
+      "supportedLocales": [""],
+      "fallbackLocale": ""
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": {
+      "version": "1.0.0"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "ui5.books-app.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "ui5.books-app.i18n.i18n",
+          "supportedLocales": ["es"],
+          "fallbackLocale": ""
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "ui5.books-app.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "booksRoot",
+          "target": "books"
+        },
+        {
+          "pattern": "books",
+          "name": "books",
+          "target": "books"
+        },
+        {
+          "pattern": "books/{bookId}",
+          "name": "BookDetail",
+          "target": "BookDetail"
+        },
+        {
+          "pattern": "genres",
+          "name": "genres",
+          "target": "genres"
+        },
+        {
+          "pattern": "authors",
+          "name": "authors",
+          "target": "authors"
+        },
+        {
+          "pattern": "publishers",
+          "name": "publishers",
+          "target": "publishers"
+        }
+      ],
+      "targets": {
+        "books": {
+          "id": "books",
+          "viewName": "Books"
+        },
+        "BookDetail": {
+          "viewName": "BookDetail"
+        },
+        "genres": {
+          "id": "genres",
+          "viewName": "Genres"
+        },
+        "authors": {
+          "id": "authors",
+          "viewName": "Authors"
+        },
+        "publishers": {
+          "id": "publishers",
+          "viewName": "Publishers"
+        }
+      }
+    }
+  }
+}

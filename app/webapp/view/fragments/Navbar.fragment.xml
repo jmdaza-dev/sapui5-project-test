@@ -1,0 +1,14 @@
+<core:FragmentDefinition
+  xmlns:core="sap.ui.core"
+  xmlns:tnt="sap.tnt"
+>
+  <tnt:SideNavigation id="sideNavigation" selectedKey="books" expanded="false">
+    <tnt:NavigationList id="navList" itemSelect=".onNavigationItemSelect">
+      <tnt:NavigationListItem icon="sap-icon://menu2" key="toggleCollapse"/>
+      <tnt:NavigationListItem text="{i18n>navHome}" icon="sap-icon://course-program" key="books"/>
+      <tnt:NavigationListItem text="{i18n>navGenres}" icon="sap-icon://group" key="genres"/>
+      <tnt:NavigationListItem text="{i18n>navAuthors}" icon="sap-icon://learning-assistant" key="authors"/>
+      <tnt:NavigationListItem text="{i18n>navPublishers}" icon="sap-icon://customer" key="publishers"/>
+    </tnt:NavigationList>
+  </tnt:SideNavigation>
+</core:FragmentDefinition>

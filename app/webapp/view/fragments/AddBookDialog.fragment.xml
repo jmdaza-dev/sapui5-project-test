@@ -1,0 +1,58 @@
+<core:FragmentDefinition
+   xmlns="sap.m"
+   xmlns:core="sap.ui.core"
+>
+   <Dialog
+      id="addBookDialog"
+      title="{i18n>actionAddBookText}"
+   >
+      <content>
+         <VBox class="sapUiSmallMargin">
+            <Label text="Título" />
+            <Input id="bookTitleInput" placeholder="Ingresa el título" />
+
+            <Label text="Autor" />
+            <Select
+               id="bookAuthorSelect"
+               items="{
+                  path: 'authors>/'
+               }"
+            >
+               <core:Item key="{authors>id}" text="{authors>name}" />
+            </Select>
+
+            <Label text="Género" />
+            <Select
+               id="bookGenreSelect"
+               items="{
+                  path: 'genres>/'
+               }"
+            >
+               <core:Item key="{genres>id}" text="{genres>genre}" />
+            </Select>
+
+            <Label text="{i18n>booksTableRatingText}" />
+            <Input id="bookRatingInput" placeholder="Ingresa una calificación" />
+
+            <Label text="Total Paginas" />
+            <Input id="bookTotalPagesInput" placeholder="Ingresa total de paginas" />
+
+            <Label text="{i18n>booksTableDateText}" />
+            <DatePicker id="bookDateInput" />
+         </VBox>
+      </content>
+      <beginButton>
+         <Button
+         text="{i18n>dialogAddBookActionButtonText}"
+         type="Emphasized"
+         press=".onSaveBook"
+         />
+      </beginButton>
+      <endButton>
+         <Button
+         text="{i18n>dialogCloseButtonText}"
+         press=".onCloseAddBookDialog"
+         />
+      </endButton>
+   </Dialog>
+</core:FragmentDefinition>

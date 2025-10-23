@@ -1,0 +1,17 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:tnt="sap.tnt"
+  controllerName="ui5.books-app.controller.App"
+  displayBlock="true"
+>
+    <HBox renderType="Bare">
+        <VBox>
+            <core:Fragment fragmentName="ui5.books-app.view.fragments.Navbar" type="XML"/>
+        </VBox>
+        <VBox fitContainer="true" width="100%">
+            <App id="app"/>
+        </VBox>
+    </HBox>
+</mvc:View>

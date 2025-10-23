@@ -1,0 +1,32 @@
+<core:FragmentDefinition
+   xmlns="sap.m"
+   xmlns:core="sap.ui.core"
+>
+   <Dialog
+      id="addAuthorDialog"
+      title="{i18n>actionAddAuthorText}"
+   >
+      <content>
+         <VBox class="sapUiSmallMargin">
+            <Label text="Nombre" />
+            <Input id="authorNameInput" placeholder="Ingresa el nombre" />
+
+            <Label text="Apellidos" />
+            <Input id="authorSurnameInput" placeholder="Ingresa el apellido" />
+         </VBox>
+      </content>
+      <beginButton>
+         <Button
+         text="{i18n>dialogAddBookActionButtonText}"
+         type="Emphasized"
+         press=".onSaveAuthor"
+         />
+      </beginButton>
+      <endButton>
+         <Button
+         text="{i18n>dialogCloseButtonText}"
+         press=".onCloseAddAuthorDialog"
+         />
+      </endButton>
+   </Dialog>
+</core:FragmentDefinition>
